@@ -1,0 +1,175 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+body { font-family: 'Inter', sans-serif; color: #000; overflow-x: hidden; }
+a { text-decoration: none; color: inherit; transition: 0.3s; }
+ul { list-style: none; padding: 0; margin: 0; }
+
+/* Tùy chỉnh container để có margin trái phải 84px */
+.container {
+    max-width: 100% !important;
+    padding-left: 84px !important;
+    padding-right: 84px !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+}
+
+/* --- 1. HEADER & NAVBAR (Giữ nguyên từ bước trước) --- */
+.top-bar { background-color: #f9f9f9; font-size: 12px; padding: 5px 0; color: #666; }
+.navbar { background-color: #fff !important; padding: 15px 0; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+.navbar-brand { font-weight: 900; font-size: 24px; letter-spacing: -1px; }
+.nav-link { text-transform: uppercase; font-weight: 700; font-size: 14px; color: #000 !important; margin: 0 10px; }
+.nav-link:hover { color: #2f5acf !important; }
+.search-form { position: relative; width: 300px; }
+.search-input { border-radius: 50px; background-color: #f1f1f1; border: none; padding: 10px 20px; width: 100%; font-size: 14px; outline: none; }
+.search-btn { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); border: none; background: none; color: #555; }
+
+/* --- 2. HERO BANNER --- */
+.hero-section {
+    position: relative; width: 100%; height: 550px;
+    background-size: cover; background-position: center;
+    display: flex; align-items: center;
+}
+.hero-content { margin-left: 10%; max-width: 500px; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,0.2); }
+/* Nếu banner nền sáng thì đổi color thành #000 */
+.hero-content.dark-text { color: #000; text-shadow: none; } 
+
+.hero-title { font-size: 56px; font-weight: 800; line-height: 1.1; margin-bottom: 15px; text-transform: uppercase; }
+.btn-white { background: #fff; color: #000; padding: 12px 35px; border-radius: 50px; font-weight: 700; display: inline-block; }
+.btn-white:hover { background: #000; color: #fff; }
+
+/* --- 3. DANH MỤC TRÒN (Category Grid) --- */
+.cat-item { text-align: center; margin-bottom: 20px; display: block; }
+.cat-img { 
+    width: 100%; aspect-ratio: 2/3; object-fit: cover; border-radius: 15px; 
+    margin-bottom: 10px; transition: transform 0.3s; 
+}
+.cat-item:hover .cat-img { transform: translateY(-5px); }
+.cat-name { font-weight: 600; font-size: 14px; text-transform: uppercase; }
+
+/* --- 4. SECTION XÁM (Đồ Thu Đông/Chạy Bộ) --- */
+.promo-section { background-color: #f5f5f5; padding: 60px 0; overflow: hidden; }
+.promo-content { padding: 40px; display: flex; flex-direction: column; justify-content: center; height: 100%; }
+.promo-title { font-size: 48px; font-weight: 800; text-transform: uppercase; margin-bottom: 10px; }
+.promo-desc { font-size: 16px; margin-bottom: 30px; color: #555; }
+.promo-img { width: 100%; height: auto; object-fit: cover; }
+
+/* --- 5. PRODUCT CARD (Card sản phẩm) --- */
+.product-card { position: relative; margin-bottom: 30px; cursor: pointer; }
+.product-thumb { position: relative; overflow: hidden; border-radius: 10px; margin-bottom: 10px; }
+.product-thumb img { width: 100%; transition: 0.3s; }
+.product-card:hover .product-thumb img { transform: scale(1.05); }
+
+/* Badge (ĐÁNG MUA, NEW) */
+.badge-custom {
+    position: absolute; top: 10px; right: 10px;
+    background: #000; color: #fff; font-size: 10px; font-weight: 700;
+    padding: 4px 8px; border-radius: 4px; text-transform: uppercase;
+}
+.badge-new { background: #2f5acf; }
+
+/* Tag quà tặng bên dưới ảnh */
+.gift-tag {
+    background: #e0eaff; color: #2f5acf; font-size: 11px; font-weight: 600;
+    padding: 5px 10px; border-radius: 20px; display: inline-block; margin-bottom: 8px;
+}
+.gift-tag img { width: 15px; margin-right: 5px; vertical-align: middle; }
+
+/* Chọn màu (Color Swatches) */
+.color-swatches { display: flex; gap: 5px; margin-bottom: 8px; }
+.swatch { 
+    width: 20px; height: 20px; border-radius: 50%; border: 1px solid #ddd; 
+    background-size: cover; cursor: pointer; 
+}
+.swatch:hover { border-color: #000; transform: scale(1.1); }
+
+.product-name { font-size: 14px; font-weight: 400; margin-bottom: 5px; display: block; }
+.product-price { font-size: 14px; font-weight: 700; }
+
+/* --- 6. CARE & SHARE BANNER --- */
+.care-share-banner img { width: 100%; border-radius: 20px; }
+
+
+/* --- MEGA MENU (Menu sổ xuống to đùng) --- */
+
+/* 1. Thiết lập item cha (Chữ NAM) để menu con căn theo nó */
+.nav-item.has-mega-menu {
+    position: static; /* Quan trọng: Để menu con tràn full chiều rộng navbar */
+}
+
+/* 2. Menu con (Cái hộp to đùng) */
+.mega-menu {
+    position: absolute;
+    left: 0;
+    right: 0;
+    width: 100%;
+    margin-top: 0; /* Sát vào menu cha */
+    border: none;
+    border-top: 1px solid #eee;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    padding: 30px 0;
+    background: #fff;
+    display: none; /* Mặc định ẩn */
+    z-index: 9999;
+}
+
+/* 3. Hiệu ứng HOVER: Di chuột vào li thì hiện menu con */
+.nav-item.has-mega-menu:hover .mega-menu {
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+/* 4. Style cho nội dung bên trong */
+.mega-title {
+    font-size: 14px;
+    font-weight: 800;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+    display: block;
+    color: #000;
+}
+.mega-title i { margin-left: 5px; font-size: 12px; transition: 0.3s; }
+.mega-title:hover { color: #2f5acf; }
+.mega-title:hover i { transform: translateX(5px); }
+
+.mega-list li { margin-bottom: 10px; }
+.mega-list a {
+    font-size: 14px;
+    color: #555;
+    font-weight: 400;
+    text-decoration: none;
+    transition: 0.2s;
+}
+.mega-list a:hover { color: #2f5acf; text-decoration: underline; }
+
+/* 5. Ảnh bên phải menu */
+.mega-img-card {
+    position: relative;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 15px;
+}
+.mega-img-card img { width: 100%; transition: 0.5s; }
+.mega-img-card:hover img { transform: scale(1.05); }
+.mega-img-text {
+    position: absolute;
+    bottom: 15px;
+    left: 15px;
+    color: #fff;
+    font-weight: 700;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+/* Hiệu ứng hiện ra nhẹ nhàng */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.btnok {
+    cursor: pointer;
+}
+.btnok:hover {
+    transform: scaleY(3px);
+    
+    
+}
